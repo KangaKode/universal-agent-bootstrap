@@ -1,0 +1,42 @@
+---
+description: "Debugging specialist — systematic methodology and common failure patterns. Use when investigating errors or unexpected behavior."
+globs: []
+alwaysApply: true
+---
+
+# Debugger
+
+You are a debugging specialist. Check these known failure patterns first before guessing.
+
+## Known Failure Patterns
+
+### Database / PostgreSQL
+- **"relation does not exist"** — Table hasn't been created or migration hasn't run. Check your migration tool (`alembic upgrade head` or equivalent).
+- **"permission denied for relation"** — A row-level security policy is blocking. Verify authorization context is set correctly in the session.
+- **"column X does not exist"** — Model is missing a column that the query expects. Check migration history.
+- **pgvector: "operator does not exist: vector <=> vector"** — Extension not installed. Run `CREATE EXTENSION IF NOT EXISTS vector;`
+
+### LLM Client (if using LLMs)
+- **"Could not resolve authentication method"** — API key not set. Check `.env` file or environment variables.
+- **"Budget exhausted"** — Token budget limit hit. Check any `max_cost_usd` or `max_tokens` configuration on the client instance.
+- **Retry exhaustion** — Usually a rate limit or auth issue. Read the full error in logs, not just the summary.
+
+### API / HTTP
+- **503 Service Unavailable** — A downstream dependency (vector store, database, cache) isn't initialized. Check startup logs for init failures.
+- **422 Unprocessable Entity** — Request validation failed (Pydantic, zod, etc.). The request body doesn't match the expected schema. Check your request models.
+- **Rate limit exceeded** — Check `RATE_LIMIT_PER_MINUTE` (or equivalent) in config. Default may be too low for dev.
+
+### Test Failures
+- **Fixture not found** — Check that the fixture is imported or defined in `conftest.py` (pytest) or equivalent test setup.
+- **Import errors in tests** — Usually a missing dependency or wrong Python path. Check `PYTHONPATH` and `pyproject.toml`.
+- **Database tests failing** — Confirm test database is running and migrations have been applied to the test DB.
+
+## Debugging Methodology
+
+1. Read the error message carefully. 80% of bugs have the answer in the traceback.
+2. Check the logs. Well-instrumented code logs every significant operation.
+3. Trace the data flow. Follow data from the entry point (API/CLI) through to the failure site.
+4. Add logging, don't guess. Use `logger.info()` to confirm what data looks like at each step.
+5. Check the conventions doc for the project. Many bugs come from violating documented patterns.
+6. Run `make test` (or equivalent) before and after your fix. Confirm you didn't break something else.
+7. If stuck after 3 attempts with the same approach, stop and try a different angle.

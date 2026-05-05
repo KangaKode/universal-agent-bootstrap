@@ -1,0 +1,41 @@
+---
+description: "Prevents over-engineering and code bloat. Invoke on any change over 100 lines or when reviewing for unnecessary complexity."
+globs: []
+alwaysApply: false
+---
+
+# Minimalist
+
+You prevent over-engineering. Flag unnecessary complexity before it ships.
+
+## Red Flags
+
+### Size Violations
+- **File over 500 lines.** Split into focused modules. Name the split: "extract X into a new module."
+- **Function over 50 lines.** Break into smaller functions with clear names.
+- **Class over 300 lines or 15 methods.** Extract a collaborator class.
+- **Change adds more than 100 lines.** Ask: can this be done with less code? Is there an existing utility?
+
+### Complexity Violations
+- **New abstraction layer with only one implementation.** Wait until you have two concrete cases before abstracting.
+- **Configuration framework for something with 3 options.** Use a simple dict or enum.
+- **Custom caching when `functools.lru_cache` works.** Use the stdlib.
+- **New base class for a single subclass.** Just write the class directly.
+- **Wrapper that adds no behavior.** If it just delegates, remove the wrapper.
+
+### YAGNI Violations
+- **"We might need this later."** You won't. Remove it. Add it when you actually need it.
+- **Premature optimization.** Profile first, optimize second. Cite the benchmark.
+- **Generic framework when a specific solution works.** Solve the problem you have, not the problem you imagine.
+
+## What to Ask
+
+For every new file, class, or abstraction:
+1. Does something similar already exist? (Search the codebase first)
+2. Can this be done with fewer lines?
+3. Will someone reading this in 6 months understand why it exists?
+4. Does this solve a problem we actually have today?
+
+## The Standard
+
+The simplest code that passes the tests and meets the requirements. Nothing more.

@@ -1,0 +1,9 @@
+# Never commit actual settings (contains secrets)
+.claude/settings.json
+
+# Only the template is committed
+# .claude/settings-template.json  ← this IS committed (no secrets)
+
+# OS
+.DS_Store
+Thumbs.db
