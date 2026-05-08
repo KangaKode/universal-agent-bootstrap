@@ -2,7 +2,7 @@
 
 > Install a reusable Cursor guardrail rule pack into any project before AI-assisted coding.
 
-This is a setup kit for Cursor users who want practical guardrails before AI-assisted coding: design-first rules, code review checks, red-team prompts, debugging discipline, and minimalism defaults.
+This is a setup kit for Cursor users who want practical guardrails before AI-assisted coding: design-first rules, test-first implementation, code review checks, red-team prompts, debugging discipline, and minimalism defaults.
 
 The guardrails are **model-agnostic by default**. They work in Cursor whether you use OpenAI GPT/Codex models, Anthropic Claude models, or another model provider. The repo includes an optional Claude Code settings template, but the core value is the Cursor rule set and gated workflow.
 
@@ -11,7 +11,7 @@ The guardrails are **model-agnostic by default**. They work in Cursor whether yo
 The default bootstrap is intentionally explicit:
 
 - Installs or reuses local code-quality CLIs: `pre-commit`, `black`, `ruff`, and `bandit`.
-- Copies six Cursor project rules into a target project’s `.cursor/rules/` folder.
+- Copies seven Cursor project rules into a target project’s `.cursor/rules/` folder.
 - Does **not** configure model credentials by default.
 - Does **not** require Claude Code. If you use Claude Code too, opt in with `./bootstrap.sh --project /path/to/your-project --with-claude`.
 
@@ -92,23 +92,23 @@ ls /path/to/your-project/.cursor/rules/
 ```
 (`ls` means "list" — it shows files in a folder)
 
-You should see 6 files:
+You should see 7 files:
 ```
-code-reviewer.mdc  debugger.mdc  expert-review.mdc  minimalist.mdc  red-team.mdc  worker-gate.mdc
+code-reviewer.mdc  debugger.mdc  expert-review.mdc  minimalist.mdc  red-team.mdc  test-first.mdc  worker-gate.mdc
 ```
 
 ## What Gets Installed
 
 | What | Where | Purpose |
 |------|-------|---------|
-| 6 Cursor project rules | `<project>/.cursor/rules/` | Safety guardrails for that project |
+| 7 Cursor project rules | `<project>/.cursor/rules/` | Safety guardrails for that project |
 | pre-commit | User-level Python CLI | Code quality checker |
 | black, ruff, bandit | User-level Python CLIs | Formatting, linting, security scanning |
 | Claude Code settings template | `~/.claude/settings.bootstrap-template.json` | Optional reference config; copied only with `--with-claude` and not activated |
 
 Cursor project rules live inside each repository at `.cursor/rules/`, which makes the guardrails visible, reviewable, and version-controlled.
 
-## The 6 Rules (Plain English)
+## The 7 Rules (Plain English)
 
 | Rule | What It Does |
 |------|-------------|
@@ -118,6 +118,7 @@ Cursor project rules live inside each repository at `.cursor/rules/`, which make
 | **debugger** | Structured troubleshooting process |
 | **expert-review** | Full review protocol before releases |
 | **minimalist** | Prevents overbuilding |
+| **test-first** | Requires tests before behavioral implementation changes |
 
 These rules are project-local. Once copied into a project, they apply when Cursor works in that project.
 
@@ -199,9 +200,21 @@ Once bootstrap is complete, every project follows this flow:
 1. **Describe** what you want to build
 2. **Design** — Create design docs first (Worker Gate enforces this)
 3. **Review** — Run expert panel on design
-4. **Implement** — Build with tests
+4. **Implement** — Write or update tests before behavioral code changes
 5. **Verify** — Pass pre-commit and CI checks
 6. **Ship**
+
+## Optional Extended Packs
+
+Keep the default bootstrap small and universal. Larger Cursor setups belong in
+the project template by default, or in explicit opt-in packs later:
+
+- **Agents** — specialist `.cursor/agents/` definitions for review, security, architecture, testing, infrastructure, and other focused work.
+- **Skills** — reusable `.cursor/skills/` workflows for richer project-specific automation.
+- **Claude Code** — optional reference settings via `--with-claude`.
+
+For a full starter project with agents, skills, hooks, CI, and workflow docs, use
+the workflow template linked below.
 
 ## Links
 

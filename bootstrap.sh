@@ -13,7 +13,7 @@
 #   3. Optionally copies a Claude Code reference template
 #
 # After running this script, open the target project in Cursor and it will have
-# Worker Gate, Red Team, Code Reviewer, and Debugger rules active for that repo.
+# Worker Gate, Test First, Red Team, Code Reviewer, and Debugger rules active for that repo.
 
 set -euo pipefail
 
@@ -212,7 +212,7 @@ echo "================================================"
 echo ""
 echo "What was installed:"
 echo "  - pre-commit, black, ruff, bandit when already present or installable through pipx"
-echo "  - $CURSOR_RULES_DIR — 6 Cursor project rules"
+echo "  - $CURSOR_RULES_DIR — 7 Cursor project rules"
 if [ "$WITH_CLAUDE" = true ]; then
     echo "  - ~/.claude/settings.bootstrap-template.json — optional Claude Code reference template"
 else
@@ -226,6 +226,6 @@ echo "  3. For another new project, bootstrap from the template:"
 echo "     gh repo create myproject --template KangaKode/universal-agent-workflow-template --clone"
 echo "     cd myproject && make install"
 echo "     ~/universal-agent-bootstrap/bootstrap.sh --project ."
-echo "  4. Open the project in Cursor — Worker Gate and Red Team rules are active"
+echo "  4. Open the project in Cursor — Worker Gate, Test First, and Red Team rules are active"
 echo ""
 echo "The gated workflow is now active for: $PROJECT_DIR"
