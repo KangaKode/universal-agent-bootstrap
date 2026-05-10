@@ -157,6 +157,17 @@ make install
 
 Then open the project in Cursor. The safety rules are part of that project.
 
+## Non-Engineer POCs
+
+Use the workflow template for non-engineer POCs that engineers need to review
+and take over. The bootstrap keeps existing projects safer; the template carries
+the full POC workflow:
+
+- [Start Here](https://github.com/KangaKode/universal-agent-workflow-template/blob/main/START_HERE.md)
+- [Engineer handoff template](https://github.com/KangaKode/universal-agent-workflow-template/blob/main/docs/templates/ENGINEER_HANDOFF.md)
+- [Vibe-coding smells checklist](https://github.com/KangaKode/universal-agent-workflow-template/blob/main/docs/VIBE_CODING_SMELLS.md)
+- [Completed example](https://github.com/KangaKode/universal-agent-workflow-template/tree/main/docs/examples/task-tracker-poc)
+
 ## When to Run Bootstrap Again
 
 - You create a new project that does not already include `.cursor/rules/`
